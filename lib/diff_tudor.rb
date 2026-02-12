@@ -6,8 +6,8 @@ class DiffTudor
     deleted_keys = old_hash.keys - new_hash.keys
     common_keys = old_hash.keys & new_hash.keys
 
-    added_changes = new.slice(*added_keys)
-    removed_changes = old.slice(*deleted_keys)
+    added_changes = new_hash.slice(*added_keys)
+    removed_changes = old_hash.slice(*deleted_keys)
 
 
     modifications = common_keys
