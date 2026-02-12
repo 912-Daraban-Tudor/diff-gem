@@ -1,16 +1,18 @@
-module DiffTudor
-  def self.diff(old, new)
-    added_keys = new.keys - old.keys
-    deleted_keys = old.keys - new.keys
-    common_keys = old.keys & new.keys
+class DiffTudor
+  def my_diff(new_hash)
+    old_hash = self
+    
+    added_keys = new_hash.keys - old_hash.keys
+    deleted_keys = old_hash.keys - new_hash.keys
+    common_keys = old_hash.keys & new_hash.keys
 
     added_changes = new.slice(*added_keys)
     removed_changes = old.slice(*deleted_keys)
 
 
     modifications = common_keys
-                      .select {|key| old[key] != new[key]}
-                      .to_h {|key| [key, { old: old[key], new: new[key] }]}
+                      .select {|key| old_hash[key] != new_hash[key]}
+                      .to_h {|key| [key, { old: old_hash[key], new: new_hash[key] }]}
     {
       added: added_changes,
       removed: removed_changes,
